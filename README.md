@@ -1,7 +1,18 @@
 # Spare
 ![Bygg og deploy](https://github.com/navikt/helse-spare/actions/workflows/main.yml/badge.svg)
 
-Sparer meldinger på rapiden og lagrer dem i databasen.
+Sparer på utvalgte meldinger fra rapiden ved å lagre dem i en database.
+
+## Hva appen gjør
+
+Appen lagrer meldingene `utbetalt`, `utbetaling_utbetalt`, `utbetaling_annullert` og `vedtak_fattet` i sin egen Postgres-database, med fødselsnummer og tidspunkt. I prod kan databasen leses fra BigQuery gjennom federated query.
+
+## Integrasjoner
+
+- **Mottar** meldingene fra Spleis på rapiden.
+- **Lagrer** dem i databasen, som BigQuery leser fra i prod.
+
+## Spørre i databasen
 
 Kolonnen json i tabellen melding har snål formatering. Dette må til for å få gyldig JSON:
 `replace(replace(replace(json::text, '\"', '"'), '"{', '{'), '}"', '}')::json`.
@@ -18,4 +29,4 @@ Finn nyeste versjon av gradle her: https://gradle.org/releases/
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
 ## For NAV-ansatte
-Interne henvendelser kan sendes via Slack i kanalen #team-sas-værsågod.
+Interne henvendelser kan sendes via Slack i kanalen #sykepenger-værsågod.
