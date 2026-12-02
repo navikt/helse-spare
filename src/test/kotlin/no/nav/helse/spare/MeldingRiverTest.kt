@@ -22,7 +22,7 @@ internal class MeldingRiverTest {
 
     @Test
     fun `tolker melding`() {
-        val type = UTBETALT
+        val type = UTBETALING_UTBETALT
         val id = UUID.randomUUID()
         val fnr = Random.nextLong()
         val opprettet = LocalDateTime.now()
@@ -49,7 +49,7 @@ internal class MeldingRiverTest {
 
     @Test
     fun `ignorerer andre typer`() {
-        MeldingRiver(rapids, repository, UTBETALT)
+        MeldingRiver(rapids, repository, UTBETALING_UTBETALT)
         sendMelding(type = VEDTAK_FATTET)
         assertEquals(0, repository.antall())
     }

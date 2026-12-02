@@ -34,7 +34,6 @@ private fun launchApp(env: Map<String, String>) {
         .apply {
             val ds = HikariDataSource(hikariConfig)
             val repository = MeldingRepository.PostgresRepository(ds)
-            MeldingRiver(this, repository, UTBETALT)
             MeldingRiver(this, repository, UTBETALING_UTBETALT)
             MeldingRiver(this, repository, UTBETALING_ANNULLERT)
             MeldingRiver(this, repository, VEDTAK_FATTET)

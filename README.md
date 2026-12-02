@@ -5,7 +5,9 @@ Sparer på utvalgte meldinger fra rapiden ved å lagre dem i en database.
 
 ## Hva appen gjør
 
-Appen lagrer meldingene `utbetalt`, `utbetaling_utbetalt`, `utbetaling_annullert` og `vedtak_fattet` i sin egen Postgres-database, med fødselsnummer og tidspunkt. I prod kan databasen leses fra BigQuery gjennom federated query.
+Appen lagrer meldingene `utbetaling_utbetalt`, `utbetaling_annullert` og `vedtak_fattet` i sin egen Postgres-database, med fødselsnummer og tidspunkt. I prod kan databasen leses fra BigQuery gjennom federated query.
+
+Databasen har også meldingen `utbetalt` fram til 16. mars 2022. Da sluttet Spleis å sende den.
 
 ## Integrasjoner
 
